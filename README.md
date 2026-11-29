@@ -1,8 +1,9 @@
 ### November
 * **29**
   * ![RedReaperCTF][badge-redreaperctf]
-    * [RELAY_MAUSOLEUM](RedReaperCTF/RELAY_MAUSOLEUM/README.md) — ``
-    * [THE_ONLY_GUESTS](RedReaperCTF/THE_ONLY_GUESTS/README.md) — ``
+    * [RELAY_MAUSOLEUM](RedReaperCTF/RELAY_MAUSOLEUM/README.md) — `Hardware`
+    * [THE_ONLY_GUESTS](RedReaperCTF/THE_ONLY_GUESTS/README.md) — `OSINT`
+    * [TEN_YEARS_IS_LONG_ENOUGH](RedReaperCTF/TEN_YEARS_IS_LONG_ENOUGH/README.md) — `Misc`
 * **26**
   * ![CTFLEARN][badge-ctflearn]
     * [PikesPeak](CTFLEARN/PikesPeak/README.md) — `GeneralSkills`

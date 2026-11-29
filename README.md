@@ -1,4 +1,7 @@
 ### November
+* **30**
+  * ![RedReaperCTF][badge-redreaperctf]
+    * [ASHES_IN_THE_WATER](RedReaperCTF/ASHES_IN_THE_WATER/README.md) — `OSINT`
 * **29**
   * ![RedReaperCTF][badge-redreaperctf]
     * [RELAY_MAUSOLEUM](RedReaperCTF/RELAY_MAUSOLEUM/README.md) — `Hardware`

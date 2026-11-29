@@ -1,4 +1,8 @@
 ### November
+* **29**
+  * ![RedReaperCTF][badge-redreaperctf]
+    * [RELAY_MAUSOLEUM](RedReaperCTF/RELAY_MAUSOLEUM/README.md) — ``
+    * [THE_ONLY_GUESTS](RedReaperCTF/THE_ONLY_GUESTS/README.md) — ``
 * **26**
   * ![CTFLEARN][badge-ctflearn]
     * [PikesPeak](CTFLEARN/PikesPeak/README.md) — `GeneralSkills`
@@ -244,6 +248,7 @@
 [badge-hacker101_ctf]: https://img.shields.io/badge/Hacker101_CTF-3f6e88?style=flat-square
 [badge-nns_ctf]: https://img.shields.io/badge/NNS_CTF-ffbecb?style=flat-square
 [badge-overthewire]: https://img.shields.io/badge/OverTheWire-b8f30f?style=flat-square
+[badge-redreaperctf]: https://img.shields.io/badge/RedReaperCTF-ff3d93?style=flat-square
 [badge-setodanote_ctf]: https://img.shields.io/badge/setodaNote_CTF-8779e5?style=flat-square
 [badge-wolvctf_2026]: https://img.shields.io/badge/WolvCTF_2026-878dff?style=flat-square
 [cylabsecurityacademy]: https://img.shields.io/badge/CyLabSecurityAcademy-fcba03?style=flat-square

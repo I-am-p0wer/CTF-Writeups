@@ -1,5 +1,9 @@
 ### November
 * **30**
+  * ![N0v4CTF_2026][badge-n0v4ctf_2026]
+    * [Roman](N0v4CTF_2026/Roman/README.md) — `Misc`
+    * [The_love_for_Chemistry](N0v4CTF_2026/The_love_for_Chemistry/README.md) — `Crypto`
+    * [Where_is_this_place](N0v4CTF_2026/Where_is_this_place/README.md) — `OSINT`
   * ![RedReaperCTF][badge-redreaperctf]
     * [ASHES_IN_THE_WATER](RedReaperCTF/ASHES_IN_THE_WATER/README.md) — `OSINT`
 * **29**
@@ -250,6 +254,7 @@
 [badge-ctflearn]: https://img.shields.io/badge/CTFLEARN-c0ff35?style=flat-square
 [badge-gaslightctf]: https://img.shields.io/badge/gaslightCTF-4f3534?style=flat-square
 [badge-hacker101_ctf]: https://img.shields.io/badge/Hacker101_CTF-3f6e88?style=flat-square
+[badge-n0v4ctf_2026]: https://img.shields.io/badge/N0v4CTF_2026-b6ffbb?style=flat-square
 [badge-nns_ctf]: https://img.shields.io/badge/NNS_CTF-ffbecb?style=flat-square
 [badge-overthewire]: https://img.shields.io/badge/OverTheWire-b8f30f?style=flat-square
 [badge-redreaperctf]: https://img.shields.io/badge/RedReaperCTF-ff3d93?style=flat-square

@@ -7,7 +7,7 @@
     * [Binary_4](316ctf/Crypto/Binary_4/README.md) — `Crypto`
     * [Can_You_Repeat_That_1](316ctf/Crypto/Can_You_Repeat_That_1/README.md) — `Crypto`
     * [His_3-pointer_Bang_Tie_Game1](316ctf/Crypto/His_3-pointer_Bang_Tie_Game1/README.md) — `Crypto`
-    * [NUM83R5_3](316ctf/NUM83R5_3/README.md) — `Crypto`
+    * [NUM83R5_3](316ctf/Crypto/NUM83R5_3/README.md) — `Crypto`
     * [ROTten_Tree_Cannot_Produce_Good_Fruit_5](316ctf/Crypto/ROTten_Tree_Cannot_Produce_Good_Fruit_5/README.md) — `Crypto`
 ### November
 * **30**

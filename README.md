@@ -3,6 +3,12 @@
   * ![316ctf][badge-316]
     * [Symbols_1](316ctf/Crypto/Symbols_1/README.md) — `Crypto`
     * [Symbols_2](316ctf/Crypto/Symbols_2/README.md) — `Crypto`
+    * [Binary_3](316ctf/Crypto/Binary_3/README.md) — `Crypto`
+    * [Binary_4](316ctf/Crypto/Binary_4/README.md) — `Crypto`
+    * [Can_You_Repeat_That_1](316ctf/Crypto/Can_You_Repeat_That_1/README.md) — `Crypto`
+    * [His_3-pointer_Bang_Tie_Game1](316ctf/Crypto/His_3-pointer_Bang_Tie_Game1/README.md) — `Crypto`
+    * [NUM83R5_3](316ctf/NUM83R5_3/README.md) — `Crypto`
+    * [ROTten_Tree_Cannot_Produce_Good_Fruit_5](316ctf/Crypto/ROTten_Tree_Cannot_Produce_Good_Fruit_5/README.md) — `Crypto`
 ### November
 * **30**
   * ![N0v4CTF_2026][badge-n0v4ctf_2026]

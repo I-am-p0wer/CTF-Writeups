@@ -1,8 +1,8 @@
 ### December
 * **2**
   * ![316ctf][badge-316]
-    * [Symbols_1](316ctf/Symbols_1/README.md) — `Crypto`
-    * [Symbols_2](316ctf/Symbols_2/README.md) — `Crypto`
+    * [Symbols_1](316ctf/Crypto/Symbols_1/README.md) — `Crypto`
+    * [Symbols_2](316ctf/Crypto/Symbols_2/README.md) — `Crypto`
 ### November
 * **30**
   * ![N0v4CTF_2026][badge-n0v4ctf_2026]

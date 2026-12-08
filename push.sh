@@ -1,5 +1,6 @@
 #!/bin/sh
 
+
 CONFIG="config.txt"
 [ -f "$CONFIG" ] || { echo "エラー: $CONFIG が見つかりません"; exit 1; }
 

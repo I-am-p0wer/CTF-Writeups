@@ -5,7 +5,7 @@
     * [First_Grep](CyLabSecurityAcademy/picoCTF_2019/First_Grep/README.md) — `GeneralSkills`
     * [Insp3ct0r](CyLabSecurityAcademy/picoCTF_2019/Insp3ct0r/README.md) — `Web`
     * [strings_it](CyLabSecurityAcademy/picoCTF_2019/strings_it/README.md) — `GeneralSkills`
-    * [whats_a_net_cat?](CyLabSecurityAcademy/picoCTF_2019/whats_a_net_cat?/README.md) — `GeneralSkills`
+    * [whats_a_net_cat?](CyLabSecurityAcademy/picoCTF_2019/whats_a_net_cat/README.md) — `GeneralSkills`
     * [where_are_the_robots](CyLabSecurityAcademy/picoCTF_2019/where_are_the_robots/README.md) — `Web`
 * **2**
   * ![316ctf][badge-316]

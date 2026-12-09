@@ -1,4 +1,18 @@
 ### December
+* **10**
+  * ![exorvio][badge-exorvio]
+    * [A_file_out_of_sight](exorvio/A_file_out_of_sight/README.md) — `GeneralSkills`
+    * [Decoys_everywhere](exorvio/Decoys_everywhere/README.md) — `GeneralSkills`
+    * [Follow_the_successful_request](exorvio/Follow_the_successful_request/README.md) — `GeneralSkills`
+    * [In_scope_or_out](exorvio/In_scope_or_out/README.md) — `GeneralSkills`
+    * [Know_the_categories](exorvio/Know_the_categories/README.md) — `GeneralSkills`
+    * [Learn_from_a_write-up](exorvio/Learn_from_a_write-up/README.md) — `GeneralSkills`
+    * [Pieces_of_a_flag](exorvio/Pieces_of_a_flag/README.md) — `GeneralSkills`
+    * [Read_before_you_run](exorvio/Read_before_you_run/README.md) — `GeneralSkills`
+    * [Read_the_rules_first](exorvio/Read_the_rules_first/README.md) — `GeneralSkills`
+    * [Search_dont_scroll](exorvio/Search_dont_scroll/README.md) — `GeneralSkills`
+    * [Split_the_work](exorvio/Split_the_work/README.md) — `GeneralSkills`
+    * [Spot_the_real_flag](exorvio/Spot_the_real_flag/README.md) — `GeneralSkills`
 * **9**
   * ![CyLabSecurityAcademy][cylabsecurityacademy]
     * [Bases](CyLabSecurityAcademy/picoCTF_2019/Bases/README.md) — `GeneralSkills`
@@ -271,6 +285,7 @@
 [badge-brunnerctf_2026]: https://img.shields.io/badge/BrunnerCTF_2026-a83285?style=flat-square
 [badge-cpawctf]: https://img.shields.io/badge/CpawCTF-2e7d32?style=flat-square
 [badge-ctflearn]: https://img.shields.io/badge/CTFLEARN-c0ff35?style=flat-square
+[badge-exorvio]: https://img.shields.io/badge/exorvio-058500?style=flat-square
 [badge-gaslightctf]: https://img.shields.io/badge/gaslightCTF-4f3534?style=flat-square
 [badge-hacker101_ctf]: https://img.shields.io/badge/Hacker101_CTF-3f6e88?style=flat-square
 [badge-n0v4ctf_2026]: https://img.shields.io/badge/N0v4CTF_2026-b6ffbb?style=flat-square

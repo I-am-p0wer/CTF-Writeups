@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CTF WRITEUPS // I-AM-P0WER</title>
+<style>
+:root{--bg:#090d14;--panel:#101824;--line:#203347;--cyan:#00e5ff;--green:#8cff98;--text:#e5f1ff;--muted:#8193a8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui}
+header{padding:30px 18px;border-bottom:1px solid var(--line);background:#101d2b}
+.wrap{max-width:1100px;margin:auto;padding:0 16px}
+.logo{color:var(--cyan);letter-spacing:4px;font-size:12px}
+h1{font-size:clamp(28px,6vw,46px);margin:12px 0}
+.sub,.event,.meta{color:var(--muted)}
+.stats{display:flex;gap:25px;margin-top:20px}
+.stat strong{display:block;color:var(--green);font-size:24px}
+.stat span{font-size:11px;color:var(--muted)}
+main{padding-top:25px;padding-bottom:50px}
+.controls{display:grid;grid-template-columns:1fr 180px;gap:10px;margin-bottom:20px}
+input,select{width:100%;padding:14px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;cursor:pointer}
+.card:hover{border-color:var(--cyan)}
+.card h3{margin:0 0 12px;overflow-wrap:anywhere}
+.tag{color:var(--cyan);font-size:11px;border:1px solid #14505b;padding:3px 7px;border-radius:4px}
+.event{font-size:12px;margin-top:10px}
+.status{color:var(--muted);text-align:center;padding:25px}
+button{background:none;color:var(--cyan);border:1px solid var(--line);padding:10px;border-radius:5px}
+#article{display:none;background:var(--panel);padding:20px;margin-top:20px;overflow-wrap:anywhere}
+#article img{max-width:100%}
+#article a{color:var(--cyan)}
+#article pre{overflow:auto;background:#070b10;padding:12px}
+#article table{display:block;overflow:auto}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
+@media(max-width:600px){.controls{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="logo">PERSONAL CTF DATABASE // ONLINE</div>
+<h1>CTF WRITEUPS<span style="color:var(--cyan)">.</span></h1>
+<div class="sub">A collection of challenges solved by I-am-p0wer.</div>
+<div class="stats">
+<div class="stat"><strong id="total">—</strong><span>WRITEUPS</span></div>
+<div class="stat"><strong id="events">—</strong><span>CTF SOURCES</span></div>
+<div class="stat"><strong id="categories">—</strong><span>CATEGORIES</span></div>
+</div></div></header>
+<main class="wrap">
+<section id="listing">
+<div class="controls">
+<input id="search" placeholder="Search challenge, CTF, category...">
+<select id="category"><option value="">ALL CATEGORIES</option></select>
+</div>
+<div class="meta" id="resultCount">Loading database...</div>
+<div class="cards" id="cards"></div>
+<div class="status" id="status">Connecting to GitHub...</div>
+</section>
+<section id="article">
+<button id="back">← BACK TO WRITEUPS</button>
+<div id="content"></div>
+</section>
+</main>
+<footer>I-AM-P0WER // CTF WRITEUPS</footer>
+<script>
+const OWNER="I-am-p0wer";
+const REPO="CTF-Writeups";
+const BRANCH="main";
+const RAW=`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
+const BLOB=`https://github.com/${OWNER}/${REPO}/blob/${BRANCH}/`;
+let entries=[];
+
+function esc(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function parseReadme(md){
+ const found=[];
+ const re=/^\s*\*\s+\[([^\]]+)\]\(([^)]+\.md)\)\s+—\s+`([^`]+)`/gm;
+ let m;
+ while((m=re.exec(md))!==null){
+  const path=m[2].replace(/^\.\//,"");
+  const parts=path.split("/");
+  found.push({
+   name:m[1],path,category:m[3],
+   event:parts[0]||"Unknown",
+   search:(m[1]+" "+m[3]+" "+parts.join(" ")).toLowerCase()
+  });
+ }
+ return found;
+}
+
+function draw(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const cat=document.getElementById("category").value;
+ const filtered=entries.filter(e=>
+  (!cat||e.category===cat)&&(!q||e.search.includes(q))
+ );
+ document.getElementById("resultCount").textContent=
+  `${filtered.length} / ${entries.length} WRITEUPS`;
+ document.getElementById("cards").innerHTML=filtered.map(e=>`
+  <div class="card" data-path="${esc(e.path)}">
+   <h3>${esc(e.name)}</h3>
+   <span class="tag">${esc(e.category)}</span>
+   <div class="event">${esc(e.event)}</div>
+  </div>
+ `).join("");
+ document.getElementById("status").textContent=
+  filtered.length?"":"No matching writeups found.";
+}
+
+async function load(){
+ try{
+  const r=await fetch(RAW+"README.md");
+  if(!r.ok)throw Error("README.md HTTP "+r.status);
+  entries=parseReadme(await r.text());
+  const cats=[...new Set(entries.map(e=>e.category))].sort();
+  document.getElementById("total").textContent=entries.length;
+  document.getElementById("events").textContent=
+   new Set(entries.map(e=>e.event)).size;
+  document.getElementById("categories").textContent=cats.length;
+  document.getElementById("category").innerHTML=
+   '<option value="">ALL CATEGORIES</option>'+
+   cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+  document.getElementById("status").textContent="";
+  draw();
+ }catch(e){
+  document.getElementById("status").textContent="ERROR: "+e.message;
+ }
+}
+
+async function openArticle(path){
+ const e=entries.find(x=>x.path===path);
+ if(!e)return;
+ document.getElementById("listing").style.display="none";
+ document.getElementById("article").style.display="block";
+ const content=document.getElementById("content");
+ content.textContent="Loading...";
+ window.scrollTo(0,0);
+ try{
+  const url=RAW+path.split("/").map(encodeURIComponent).join("/");
+  const r=await fetch(url);
+  if(!r.ok)throw Error("HTTP "+r.status);
+  const md=await r.text();
+  const base=BLOB+path.substring(0,path.lastIndexOf("/")+1);
+  const html=md
+   .replace(/^### (.*)$/gm,"<h3>$1</h3>")
+   .replace(/^## (.*)$/gm,"<h2>$1</h2>")
+   .replace(/^# (.*)$/gm,"<h1>$1</h1>")
+   .replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>")
+   .replace(/\*(.*?)\*/g,"<em>$1</em>")
+   .replace(/`([^`]+)`/g,"<code>$1</code>")
+   .replace(/\[([^\]]+)\]\(([^)]+)\)/g,
+    (m,t,u)=>`<a href="${esc(new URL(u,base).href)}" target="_blank">${esc(t)}</a>`)
+   .replace(/\n/g,"<br>");
+  content.innerHTML=
+   `<h1>${esc(e.name)}</h1><p><span class="tag">${esc(e.category)}</span></p>`+html;
+ }catch(err){
+  content.textContent="ERROR: "+err.message;
+ }
+}
+
+document.getElementById("cards").addEventListener("click",ev=>{
+ const card=ev.target.closest(".card");
+ if(card)openArticle(card.dataset.path);
+});
+document.getElementById("back").addEventListener("click",()=>{
+ document.getElementById("article").style.display="none";
+ document.getElementById("listing").style.display="block";
+ window.scrollTo(0,0);
+});
+document.getElementById("search").addEventListener("input",draw);
+document.getElementById("category").addEventListener("change",draw);
+load();
+</script>
+</body>
+</html>

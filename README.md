@@ -13,6 +13,16 @@
     * [Search_dont_scroll](exorvio/Search_dont_scroll/README.md) — `GeneralSkills`
     * [Split_the_work](exorvio/Split_the_work/README.md) — `GeneralSkills`
     * [Spot_the_real_flag](exorvio/Spot_the_real_flag/README.md) — `GeneralSkills`
+    * [A_different_alphabet](exorvio/A_different_alphabet/README.md) — `GeneralSkills`
+    * [Base_eight](exorvio/Base_eight/README.md) — `GeneralSkills`
+    * [Behind_the_page](exorvio/Behind_the_page/README.md) — `Web`
+    * [Numbers_that_spell](exorvio/Numbers_that_spell/README.md) — `GeneralSkills`
+    * [Ones_and_zeros](exorvio/Ones_and_zeros/README.md) — `GeneralSkills`
+    * [Onion_of_encodings](exorvio/Onion_of_encodings/README.md) — `GeneralSkills`
+    * [Peel_the_layers](exorvio/Peel_the_layers/README.md) — `GeneralSkills`
+    * [Percent_signs](exorvio/Percent_signs/README.md) — `GeneralSkills`
+    * [Shouting_alphabet](exorvio/Shouting_alphabet/README.md) — `GeneralSkills`
+    * [Two_digits_at_a_time](exorvio/Two_digits_at_a_time/README.md) — `GeneralSkills`
 * **9**
   * ![CyLabSecurityAcademy][cylabsecurityacademy]
     * [Bases](CyLabSecurityAcademy/picoCTF_2019/Bases/README.md) — `GeneralSkills`

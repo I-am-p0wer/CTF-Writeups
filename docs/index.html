@@ -146,6 +146,11 @@ async function openArticle(path){
   const md=await r.text();
   const base=BLOB+path.substring(0,path.lastIndexOf("/")+1);
   const html=md
+   .replace(/!\[([^\]]*)\]\(([^)]+)\)/g,
+    (m,alt,path)=>{
+     const src=new URL(path,RAW+e.path.substring(0,e.path.lastIndexOf("/")+1)).href;
+     return `<img src="${esc(src)}" alt="${esc(alt)}" style="max-width:100%;height:auto">`;
+    })
    .replace(/^### (.*)$/gm,"<h3>$1</h3>")
    .replace(/^## (.*)$/gm,"<h2>$1</h2>")
    .replace(/^# (.*)$/gm,"<h1>$1</h1>")

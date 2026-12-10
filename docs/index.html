@@ -31,6 +31,25 @@ button{background:none;color:var(--cyan);border:1px solid var(--line);padding:10
 #article img{max-width:100%}
 #article a{color:var(--cyan)}
 #article pre{overflow:auto;background:#070b10;padding:12px}
+
+#article pre code{
+ display:block;
+ white-space:pre;
+ color:#a9e6ff;
+ font-family:monospace;
+ line-height:1.6;
+}
+
+#article code{
+ background:#070b10;
+ padding:2px 5px;
+ border-radius:4px;
+}
+
+#article pre{
+ border:1px solid var(--line);
+ border-radius:8px;
+}
 #article table{display:block;overflow:auto}
 footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
 @media(max-width:600px){.controls{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
@@ -62,6 +81,9 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
 </section>
 </main>
 <footer>I-AM-P0WER // CTF WRITEUPS</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
 <script>
 const OWNER="I-am-p0wer";
 const REPO="CTF-Writeups";
@@ -144,24 +166,29 @@ async function openArticle(path){
   const r=await fetch(url);
   if(!r.ok)throw Error("HTTP "+r.status);
   const md=await r.text();
-  const base=BLOB+path.substring(0,path.lastIndexOf("/")+1);
-  const html=md
-   .replace(/!\[([^\]]*)\]\(([^)]+)\)/g,
-    (m,alt,path)=>{
-     const src=new URL(path,RAW+e.path.substring(0,e.path.lastIndexOf("/")+1)).href;
-     return `<img src="${esc(src)}" alt="${esc(alt)}" style="max-width:100%;height:auto">`;
-    })
-   .replace(/^### (.*)$/gm,"<h3>$1</h3>")
-   .replace(/^## (.*)$/gm,"<h2>$1</h2>")
-   .replace(/^# (.*)$/gm,"<h1>$1</h1>")
-   .replace(/\*\*(.*?)\*\*/g,"<strong>$1</strong>")
-   .replace(/\*(.*?)\*/g,"<em>$1</em>")
-   .replace(/`([^`]+)`/g,"<code>$1</code>")
-   .replace(/\[([^\]]+)\]\(([^)]+)\)/g,
-    (m,t,u)=>`<a href="${esc(new URL(u,base).href)}" target="_blank">${esc(t)}</a>`)
-   .replace(/\n/g,"<br>");
-  content.innerHTML=
-   `<h1>${esc(e.name)}</h1><p><span class="tag">${esc(e.category)}</span></p>`+html;
+
+
+const dir=RAW+e.path.substring(0,e.path.lastIndexOf("/")+1);
+
+const renderer = new marked.Renderer();
+
+renderer.image = function({href,title,text}) {
+ const src = new URL(href,dir).href;
+ return `<img src="${esc(src)}" alt="${esc(text||"")}" style="max-width:100%;height:auto">`;
+};
+
+renderer.link = function({href,title,text}) {
+ const url = new URL(href,BLOB+e.path.substring(0,e.path.lastIndexOf("/")+1)).href;
+ return `<a href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`;
+};
+
+const html = marked.parse(md,{renderer});
+
+content.innerHTML =
+ `<h1>${esc(e.name)}</h1>
+ <p><span class="tag">${esc(e.category)}</span></p>`+
+ DOMPurify.sanitize(html);
+
  }catch(err){
   content.textContent="ERROR: "+err.message;
  }

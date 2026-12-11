@@ -1,4 +1,8 @@
 ### December
+* **12**
+  * ![CyLabSecurityAcademy][cylabsecurityacademy]
+    * [GDB_baby_step_1](CyLabSecurityAcademy/picoGym_Exclusive/GDB_baby_step_1/README.md) — `Rev`
+    * [GDB_baby_step_2](CyLabSecurityAcademy/picoGym_Exclusive/GDB_baby_step_2/README.md) — `Rev`
 * **10**
   * ![exorvio][badge-exorvio]
     * [A_file_out_of_sight](exorvio/A_file_out_of_sight/README.md) — `GeneralSkills`

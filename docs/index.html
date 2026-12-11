@@ -2,86 +2,44 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080c12">
 <title>CTF WRITEUPS // I-AM-P0WER</title>
 <style>
-:root{--bg:#090d14;--panel:#101824;--line:#203347;--cyan:#00e5ff;--green:#8cff98;--text:#e5f1ff;--muted:#8193a8}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui}
-header{padding:30px 18px;border-bottom:1px solid var(--line);background:#101d2b}
-.wrap{max-width:1100px;margin:auto;padding:0 16px}
-.logo{color:var(--cyan);letter-spacing:4px;font-size:12px}
-h1{font-size:clamp(28px,6vw,46px);margin:12px 0}
-.sub,.event,.meta{color:var(--muted)}
-.stats{display:flex;gap:25px;margin-top:20px}
-.stat strong{display:block;color:var(--green);font-size:24px}
-.stat span{font-size:11px;color:var(--muted)}
-main{padding-top:25px;padding-bottom:50px}
-.controls{display:grid;grid-template-columns:1fr 180px;gap:10px;margin-bottom:20px}
-input,select{width:100%;padding:14px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;cursor:pointer}
-.card:hover{border-color:var(--cyan)}
-.card h3{margin:0 0 12px;overflow-wrap:anywhere}
-.tag{color:var(--cyan);font-size:11px;border:1px solid #14505b;padding:3px 7px;border-radius:4px}
-.event{font-size:12px;margin-top:10px}
-.status{color:var(--muted);text-align:center;padding:25px}
-button{background:none;color:var(--cyan);border:1px solid var(--line);padding:10px;border-radius:5px}
-#article{display:none;background:var(--panel);padding:20px;margin-top:20px;overflow-wrap:anywhere}
-#article img{max-width:100%}
-#article a{color:var(--cyan)}
-#article pre{overflow:auto;background:#070b10;padding:12px}
-
-#article pre code{
- display:block;
- white-space:pre;
- color:#a9e6ff;
- font-family:monospace;
- line-height:1.6;
-}
-
-#article code{
- background:#070b10;
- padding:2px 5px;
- border-radius:4px;
-}
-
-#article pre{
- border:1px solid var(--line);
- border-radius:8px;
-}
-#article table{display:block;overflow:auto}
-footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
-@media(max-width:600px){.controls{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
+:root{color-scheme:dark;--bg:#080c12;--panel:#0e1621;--panel2:#111d2a;--line:#1d3040;--line2:#294456;--cyan:#59e1ee;--lime:#b5f36d;--text:#e8f0f5;--muted:#8193a2;--soft:#b5c3cc;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 var(--sans);background-image:radial-gradient(ellipse at 15% -10%,rgba(30,117,137,.16),transparent 42%),linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:auto,36px 36px,36px 36px}
+a{color:var(--cyan)}button,input,select{font:inherit}.wrap{width:min(1120px,100% - 36px);margin:auto}
+.topbar{height:54px;border-bottom:1px solid var(--line);background:rgba(8,12,18,.88);backdrop-filter:blur(14px);display:flex;align-items:center}.topbar .wrap{display:flex;align-items:center;justify-content:space-between}.brand{font:700 12px var(--mono);letter-spacing:.16em;color:var(--soft)}.brand b{color:var(--cyan)}.online{font:10px var(--mono);letter-spacing:.12em;color:var(--lime)}.online:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lime);margin:0 8px 1px 0;box-shadow:0 0 10px var(--lime)}
+.hero{padding:64px 0 34px;position:relative}.eyebrow{font:11px var(--mono);letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}.hero h1{font-size:clamp(38px,8vw,76px);line-height:.98;letter-spacing:-.065em;margin:18px 0 16px;font-weight:850}.hero h1 span{color:var(--cyan)}.hero-copy{max-width:560px;color:var(--muted);font-size:15px;margin:0}.hero-bottom{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-top:36px}.stats{display:flex;gap:10px;flex-wrap:wrap}.stat{min-width:126px;padding:13px 16px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(17,29,42,.94),rgba(10,17,26,.9));border-radius:9px}.stat strong{display:block;font:700 25px var(--mono);color:var(--lime);letter-spacing:-.05em}.stat span{font:10px var(--mono);color:var(--muted);letter-spacing:.12em}.hero-mark{font:10px/1.8 var(--mono);color:#506373;text-align:right;letter-spacing:.1em}
+main{padding:20px 0 80px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 14px}.section-title{font:700 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}.section-title:before{content:"/ ";color:var(--cyan)}.controls{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:10px;margin:0 0 13px}.field{position:relative}.field:before{content:"⌕";position:absolute;left:15px;top:8px;color:var(--cyan);font-size:22px;pointer-events:none}input,select{width:100%;height:48px;padding:0 14px;background:rgba(14,22,33,.94);color:var(--text);border:1px solid var(--line);border-radius:8px;outline:none}input{padding-left:43px}input::placeholder{color:#667989}input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(89,225,238,.08)}select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--cyan) 50%),linear-gradient(135deg,var(--cyan) 50%,transparent 50%);background-position:calc(100% - 17px) 20px,calc(100% - 12px) 20px;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
+.resultline{display:flex;justify-content:space-between;align-items:center;margin:0 2px 15px;color:var(--muted);font:10px var(--mono);letter-spacing:.1em}.resultline #resultCount{color:var(--cyan)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{position:relative;min-height:145px;padding:18px 18px 16px;background:linear-gradient(145deg,rgba(17,29,42,.96),rgba(11,18,27,.96));border:1px solid var(--line);border-radius:10px;cursor:pointer;transition:transform .18s,border-color .18s,background .18s;overflow:hidden}.card:after{content:"↗";position:absolute;right:17px;top:14px;color:#536a7b;font:16px var(--mono);transition:color .18s,transform .18s}.card:hover{transform:translateY(-3px);border-color:var(--cyan);background:linear-gradient(145deg,#142536,#0d1824)}.card:hover:after{color:var(--cyan);transform:translate(2px,-2px)}.card h3{font-size:16px;line-height:1.35;margin:0 28px 19px 0;font-weight:680;overflow-wrap:anywhere}.tag{display:inline-flex;align-items:center;color:var(--cyan);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(89,225,238,.25);background:rgba(89,225,238,.06);padding:4px 8px;border-radius:5px}.event{font:10px var(--mono);color:var(--muted);margin-top:13px;letter-spacing:.08em;text-transform:uppercase}.status{color:var(--muted);text-align:center;padding:34px 12px;font:12px var(--mono)}
+#article{display:none;margin-top:10px;padding:clamp(18px,4vw,38px);background:rgba(13,21,31,.97);border:1px solid var(--line);border-radius:12px;overflow-wrap:anywhere;box-shadow:0 20px 70px rgba(0,0,0,.2)}#back{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--cyan);border:1px solid var(--line2);padding:9px 13px;border-radius:7px;font:11px var(--mono);letter-spacing:.08em;cursor:pointer;margin-bottom:25px}#back:hover{background:rgba(89,225,238,.08);border-color:var(--cyan)}#content{max-width:850px;margin:auto}#content>h1{font-size:clamp(28px,5vw,44px);line-height:1.12;letter-spacing:-.04em;margin:0 0 12px}#content h2{font-size:24px;margin:38px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line)}#content h3{font-size:18px;margin:28px 0 10px;color:var(--soft)}#content p,#content li{color:#c1ccd4;line-height:1.8}#content img{display:block;max-width:100%;height:auto;margin:20px auto;border-radius:8px;border:1px solid var(--line)}#content a{color:var(--cyan);text-decoration:none;border-bottom:1px solid rgba(89,225,238,.35)}#content a:hover{border-color:var(--cyan)}#content blockquote{margin:18px 0;padding:4px 16px;border-left:2px solid var(--cyan);background:rgba(89,225,238,.04);color:var(--muted)}#content code{font: .88em var(--mono);color:#b7edb0;background:#071019;padding:2px 5px;border:1px solid #1b2d3a;border-radius:4px}#content pre{position:relative;overflow:auto;padding:18px;margin:18px 0;background:#060a10;border:1px solid #203344;border-radius:9px;line-height:1.65}#content pre code{display:block;padding:0;border:0;border-radius:0;background:transparent;color:#c4e4ec;white-space:pre;font-size:12px}#content table{display:block;max-width:100%;overflow:auto;border-collapse:collapse}#content th,#content td{padding:9px 12px;border:1px solid var(--line);text-align:left}#content th{background:var(--panel2);color:var(--cyan)}#content hr{border:0;border-top:1px solid var(--line);margin:28px 0}#content ul,#content ol{padding-left:24px}#content .tag{margin-bottom:16px}
+.copy-code{position:absolute;right:8px;top:8px;padding:5px 8px;border:1px solid #2a4353;border-radius:5px;background:#0e1a26;color:var(--cyan);font:10px var(--mono);cursor:pointer}.copy-code:hover{border-color:var(--cyan)}footer{border-top:1px solid var(--line);padding:22px 0 34px;color:#5d7181;font:10px var(--mono);letter-spacing:.12em;text-align:center}.footer-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-mark{display:none}}@media(max-width:560px){.wrap{width:calc(100% - 28px)}.topbar{height:48px}.hero{padding:47px 0 24px}.hero h1{font-size:43px}.hero-bottom{margin-top:25px}.stats{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.stat{min-width:0;padding:11px 9px}.stat strong{font-size:21px}.stat span{font-size:8px;letter-spacing:.07em}.controls{grid-template-columns:1fr}.cards{grid-template-columns:1fr;gap:9px}.card{min-height:126px;padding:16px}.card h3{font-size:15px;margin-bottom:14px}.event{margin-top:10px}.section-head{margin-bottom:12px}main{padding-top:12px}.resultline{margin-bottom:11px}#article{padding:17px 14px}#content pre{padding:15px 12px}#content pre code{font-size:11px}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<div class="logo">PERSONAL CTF DATABASE // ONLINE</div>
-<h1>CTF WRITEUPS<span style="color:var(--cyan)">.</span></h1>
-<div class="sub">A collection of challenges solved by I-am-p0wer.</div>
-<div class="stats">
-<div class="stat"><strong id="total">—</strong><span>WRITEUPS</span></div>
-<div class="stat"><strong id="events">—</strong><span>CTF SOURCES</span></div>
-<div class="stat"><strong id="categories">—</strong><span>CATEGORIES</span></div>
-</div></div></header>
+<div class="topbar"><div class="wrap"><div class="brand"><b>POWER</b> / CTF ARCHIVE</div><div class="online">DATABASE ONLINE</div></div></div>
+<header class="wrap hero">
+ <div class="eyebrow">Independent security research log</div>
+ <h1>CTF<br>WRITEUPS<span>.</span></h1>
+ <p class="hero-copy">A searchable collection of challenges, experiments and solutions. Web · Pwn · Rev · Crypto · Forensics and more.</p>
+ <div class="hero-bottom"><div class="stats">
+  <div class="stat"><strong id="total">—</strong><span>WRITEUPS</span></div>
+  <div class="stat"><strong id="events">—</strong><span>CTF SOURCES</span></div>
+  <div class="stat"><strong id="categories">—</strong><span>CATEGORIES</span></div>
+ </div><div class="hero-mark">USER: I-AM-P0WER<br>MODE: PUBLIC ARCHIVE<br>STATUS: INDEXED</div></div>
+</header>
 <main class="wrap">
-<section id="listing">
-<div class="controls">
-<input id="search" placeholder="Search challenge, CTF, category...">
-<select id="category"><option value="">ALL CATEGORIES</option></select>
-</div>
-<div class="meta" id="resultCount">Loading database...</div>
-<div class="cards" id="cards"></div>
-<div class="status" id="status">Connecting to GitHub...</div>
-</section>
-<section id="article">
-<button id="back">← BACK TO WRITEUPS</button>
-<div id="content"></div>
-</section>
+ <section id="listing">
+  <div class="section-head"><div class="section-title">Explore the archive</div></div>
+  <div class="controls"><div class="field"><input id="search" placeholder="Search challenge, CTF, category..." autocomplete="off"></div><select id="category"><option value="">ALL CATEGORIES</option></select></div>
+  <div class="resultline"><span id="resultCount">Loading database...</span><span>SELECT A WRITEUP ↗</span></div>
+  <div class="cards" id="cards"></div><div class="status" id="status">Connecting to GitHub...</div>
+ </section>
+ <section id="article"><button id="back">← BACK TO ARCHIVE</button><div id="content"></div></section>
 </main>
-<footer>I-AM-P0WER // CTF WRITEUPS</footer>
-
+<footer><div class="wrap footer-inner"><span>I-AM-P0WER // CTF WRITEUPS</span><span>LEARN · BREAK · UNDERSTAND</span></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
 <script>
@@ -91,121 +49,14 @@ const BRANCH="main";
 const RAW=`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
 const BLOB=`https://github.com/${OWNER}/${REPO}/blob/${BRANCH}/`;
 let entries=[];
-
-function esc(s){
- return String(s).replace(/[&<>"']/g,c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function parseReadme(md){
- const found=[];
- const re=/^\s*\*\s+\[([^\]]+)\]\(([^)]+\.md)\)\s+—\s+`([^`]+)`/gm;
- let m;
- while((m=re.exec(md))!==null){
-  const path=m[2].replace(/^\.\//,"");
-  const parts=path.split("/");
-  found.push({
-   name:m[1],path,category:m[3],
-   event:parts[0]||"Unknown",
-   search:(m[1]+" "+m[3]+" "+parts.join(" ")).toLowerCase()
-  });
- }
- return found;
-}
-
-function draw(){
- const q=document.getElementById("search").value.trim().toLowerCase();
- const cat=document.getElementById("category").value;
- const filtered=entries.filter(e=>
-  (!cat||e.category===cat)&&(!q||e.search.includes(q))
- );
- document.getElementById("resultCount").textContent=
-  `${filtered.length} / ${entries.length} WRITEUPS`;
- document.getElementById("cards").innerHTML=filtered.map(e=>`
-  <div class="card" data-path="${esc(e.path)}">
-   <h3>${esc(e.name)}</h3>
-   <span class="tag">${esc(e.category)}</span>
-   <div class="event">${esc(e.event)}</div>
-  </div>
- `).join("");
- document.getElementById("status").textContent=
-  filtered.length?"":"No matching writeups found.";
-}
-
-async function load(){
- try{
-  const r=await fetch(RAW+"README.md");
-  if(!r.ok)throw Error("README.md HTTP "+r.status);
-  entries=parseReadme(await r.text());
-  const cats=[...new Set(entries.map(e=>e.category))].sort();
-  document.getElementById("total").textContent=entries.length;
-  document.getElementById("events").textContent=
-   new Set(entries.map(e=>e.event)).size;
-  document.getElementById("categories").textContent=cats.length;
-  document.getElementById("category").innerHTML=
-   '<option value="">ALL CATEGORIES</option>'+
-   cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
-  document.getElementById("status").textContent="";
-  draw();
- }catch(e){
-  document.getElementById("status").textContent="ERROR: "+e.message;
- }
-}
-
-async function openArticle(path){
- const e=entries.find(x=>x.path===path);
- if(!e)return;
- document.getElementById("listing").style.display="none";
- document.getElementById("article").style.display="block";
- const content=document.getElementById("content");
- content.textContent="Loading...";
- window.scrollTo(0,0);
- try{
-  const url=RAW+path.split("/").map(encodeURIComponent).join("/");
-  const r=await fetch(url);
-  if(!r.ok)throw Error("HTTP "+r.status);
-  const md=await r.text();
-
-
-const dir=RAW+e.path.substring(0,e.path.lastIndexOf("/")+1);
-
-const renderer = new marked.Renderer();
-
-renderer.image = function({href,title,text}) {
- const src = new URL(href,dir).href;
- return `<img src="${esc(src)}" alt="${esc(text||"")}" style="max-width:100%;height:auto">`;
-};
-
-renderer.link = function({href,title,text}) {
- const url = new URL(href,BLOB+e.path.substring(0,e.path.lastIndexOf("/")+1)).href;
- return `<a href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`;
-};
-
-const html = marked.parse(md,{renderer});
-
-content.innerHTML =
- `<h1>${esc(e.name)}</h1>
- <p><span class="tag">${esc(e.category)}</span></p>`+
- DOMPurify.sanitize(html);
-
- }catch(err){
-  content.textContent="ERROR: "+err.message;
- }
-}
-
-document.getElementById("cards").addEventListener("click",ev=>{
- const card=ev.target.closest(".card");
- if(card)openArticle(card.dataset.path);
-});
-document.getElementById("back").addEventListener("click",()=>{
- document.getElementById("article").style.display="none";
- document.getElementById("listing").style.display="block";
- window.scrollTo(0,0);
-});
-document.getElementById("search").addEventListener("input",draw);
-document.getElementById("category").addEventListener("change",draw);
-load();
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function parseReadme(md){const found=[];const re=/^\s*\*\s+\[([^\]]+)\]\(([^)]+\.md)\)\s+—\s+`([^`]+)`/gm;let m;while((m=re.exec(md))!==null){const path=m[2].replace(/^\.\//,"");const parts=path.split("/");found.push({name:m[1],path,category:m[3],event:parts[0]||"Unknown",search:(m[1]+" "+m[3]+" "+parts.join(" ")).toLowerCase()});}return found;}
+function draw(){const q=document.getElementById("search").value.trim().toLowerCase();const cat=document.getElementById("category").value;const filtered=entries.filter(e=>(!cat||e.category===cat)&&(!q||e.search.includes(q)));document.getElementById("resultCount").textContent=`${filtered.length} / ${entries.length} WRITEUPS`;document.getElementById("cards").innerHTML=filtered.map(e=>`<div class="card" data-path="${esc(e.path)}"><h3>${esc(e.name)}</h3><span class="tag">${esc(e.category)}</span><div class="event">${esc(e.event)}</div></div>`).join("");document.getElementById("status").textContent=filtered.length?"":"No matching writeups found.";}
+async function load(){try{const r=await fetch(RAW+"README.md");if(!r.ok)throw Error("README.md HTTP "+r.status);entries=parseReadme(await r.text());const cats=[...new Set(entries.map(e=>e.category))].sort();document.getElementById("total").textContent=entries.length;document.getElementById("events").textContent=new Set(entries.map(e=>e.event)).size;document.getElementById("categories").textContent=cats.length;document.getElementById("category").innerHTML='<option value="">ALL CATEGORIES</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");document.getElementById("status").textContent="";draw();}catch(e){document.getElementById("status").textContent="ERROR: "+e.message;}}
+async function openArticle(path){const e=entries.find(x=>x.path===path);if(!e)return;document.getElementById("listing").style.display="none";document.getElementById("article").style.display="block";const content=document.getElementById("content");content.textContent="Loading...";window.scrollTo(0,0);try{const url=RAW+path.split("/").map(encodeURIComponent).join("/");const r=await fetch(url);if(!r.ok)throw Error("HTTP "+r.status);const md=await r.text();const dir=RAW+e.path.substring(0,e.path.lastIndexOf("/")+1);const renderer=new marked.Renderer();renderer.image=function({href,title,text}){const src=new URL(href,dir).href;return `<img src="${esc(src)}" alt="${esc(text||"")}" style="max-width:100%;height:auto">`;};renderer.link=function({href,title,text}){const url=new URL(href,BLOB+e.path.substring(0,e.path.lastIndexOf("/")+1)).href;return `<a href="${esc(url)}" target="_blank" rel="noopener">${text}</a>`;};const html=marked.parse(md,{renderer});content.innerHTML=`<h1>${esc(e.name)}</h1><p><span class="tag">${esc(e.category)}</span></p>`+DOMPurify.sanitize(html);content.querySelectorAll("pre").forEach(pre=>{const btn=document.createElement("button");btn.className="copy-code";btn.textContent="COPY";btn.addEventListener("click",async()=>{const code=pre.querySelector("code")?.innerText||pre.innerText;try{await navigator.clipboard.writeText(code);btn.textContent="COPIED";setTimeout(()=>btn.textContent="COPY",1300);}catch{btn.textContent="SELECT CODE";}});pre.appendChild(btn);});}catch(err){content.textContent="ERROR: "+err.message;}}
+document.getElementById("cards").addEventListener("click",ev=>{const card=ev.target.closest(".card");if(card)openArticle(card.dataset.path);});
+document.getElementById("back").addEventListener("click",()=>{document.getElementById("article").style.display="none";document.getElementById("listing").style.display="block";window.scrollTo(0,0);});
+document.getElementById("search").addEventListener("input",draw);document.getElementById("category").addEventListener("change",draw);load();
 </script>
 </body>
 </html>

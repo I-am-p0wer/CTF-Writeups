@@ -1,4 +1,20 @@
 ### December
+* **13**
+  * ![exorvio][badge-exorvio]
+    * [A_crawlers_clue](exorvio/A_crawlers_clue/README.md) — `Web`
+    * [Change_the_number](exorvio/Change_the_number/README.md) — `Web`
+    * [Check_the_cookie](exorvio/Check_the_cookie/README.md) — `Web`
+    * [Disabled_on_the_client](exorvio/Disabled_on_the_client/README.md) — `Web`
+    * [Hidden_in_the_source](exorvio/Hidden_in_the_source/README.md) — `Web`
+    * [Automate_the_shift](exorvio/Automate_the_shift/README.md) — `Crypto`
+    * [Brute_a_one_byte_key](exorvio/Brute_a_one_byte_key/README.md) — `Crypto`
+    * [Brute_every_shift](exorvio/Brute_every_shift/README.md) — `Crypto`
+    * [Most_frequent_token](exorvio/Most_frequent_token/README.md) — `Crypto`
+    * [Repeating_key_XOR](exorvio/Repeating_key_XOR/README.md) — `Crypto`
+    * [Twelve_layers](exorvio/Twelve_layers/README.md) — `Crypto`
+    * [Read_the_token](exorvio/Read_the_token/README.md) — `Web`
+    * [The_body_is_a_distraction](exorvio/The_body_is_a_distraction/README.md) — `Web`
+    * [The_sitemap_knows](exorvio/The_sitemap_knows/README.md) — `Web`
 * **12**
   * ![CyLabSecurityAcademy][cylabsecurityacademy]
     * [GDB_baby_step_1](CyLabSecurityAcademy/picoGym_Exclusive/GDB_baby_step_1/README.md) — `Rev`

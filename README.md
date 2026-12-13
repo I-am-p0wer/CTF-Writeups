@@ -12,9 +12,6 @@
     * [Most_frequent_token](exorvio/Most_frequent_token/README.md) — `Crypto`
     * [Repeating_key_XOR](exorvio/Repeating_key_XOR/README.md) — `Crypto`
     * [Twelve_layers](exorvio/Twelve_layers/README.md) — `Crypto`
-    * [Read_the_token](exorvio/Read_the_token/README.md) — `Web`
-    * [The_body_is_a_distraction](exorvio/The_body_is_a_distraction/README.md) — `Web`
-    * [The_sitemap_knows](exorvio/The_sitemap_knows/README.md) — `Web`
 * **12**
   * ![CyLabSecurityAcademy][cylabsecurityacademy]
     * [GDB_baby_step_1](CyLabSecurityAcademy/picoGym_Exclusive/GDB_baby_step_1/README.md) — `Rev`
